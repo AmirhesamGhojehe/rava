@@ -1,0 +1,606 @@
+{
+  "schema_version": 1,
+  "project": "RAVA",
+  "created": "2026-12-23",
+  "provenance": "Rechecked in the RAVA Phase 00 workspace on 2026-12-23. Each declared scope matched its pinned Git tree and every file matched its Git blob ID. Local installation evidence applies only to this checkout.",
+  "sources": [
+    {
+      "name": "differential-review",
+      "repository": "https://github.com/trailofbits/skills",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "path": "plugins/differential-review/skills/differential-review",
+      "skill_blob_sha": "536e9258092876017b098f1712a92e7d06bb1480",
+      "status": "reference-only",
+      "scope": "plugins/differential-review/skills/differential-review",
+      "files": [
+        {
+          "path": "plugins/differential-review/skills/differential-review/SKILL.md",
+          "git_blob_sha": "536e9258092876017b098f1712a92e7d06bb1480"
+        },
+        {
+          "path": "plugins/differential-review/skills/differential-review/adversarial.md",
+          "git_blob_sha": "0176d374bc2d9d59f114b647cb21f0685bc7e9f3"
+        },
+        {
+          "path": "plugins/differential-review/skills/differential-review/agents/openai.yaml",
+          "git_blob_sha": "ba287073f8a5f482350b8149cf55a7ce101b2d68"
+        },
+        {
+          "path": "plugins/differential-review/skills/differential-review/assets/trail-of-bits-mark.svg",
+          "git_blob_sha": "7cd6e7ca7348897984f2498f301a888bb2f3ca71"
+        },
+        {
+          "path": "plugins/differential-review/skills/differential-review/methodology.md",
+          "git_blob_sha": "71d9dc0babf1417ee79ec8d5214ea690d0c2fe6b"
+        },
+        {
+          "path": "plugins/differential-review/skills/differential-review/patterns.md",
+          "git_blob_sha": "71078a725d986c90d014cceff0cc54414ad3b1a1"
+        },
+        {
+          "path": "plugins/differential-review/skills/differential-review/reporting.md",
+          "git_blob_sha": "cb5e37b4eab89c429bf6f968d3e3482adaa39faa"
+        }
+      ],
+      "license": "CC-BY-SA-4.0",
+      "license_path": "LICENSE",
+      "review": {
+        "scope_verified": true,
+        "applicability": "Future code diffs",
+        "requirements": "Needs history and a baseline. The optional named agent and integrations are outside this lock.",
+        "access": "Read local diffs and tests only within scope. Keep any reports private."
+      },
+      "installed": false
+    },
+    {
+      "name": "open-sourcing",
+      "repository": "https://github.com/trailofbits/skills",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "path": "plugins/open-sourcing/skills/open-sourcing",
+      "skill_blob_sha": "39a73ebe36f5521f6d9057a0be7a76279463dbba",
+      "status": "installed-local",
+      "scope": "plugins/open-sourcing/skills/open-sourcing",
+      "files": [
+        {
+          "path": "plugins/open-sourcing/skills/open-sourcing/SKILL.md",
+          "git_blob_sha": "39a73ebe36f5521f6d9057a0be7a76279463dbba"
+        },
+        {
+          "path": "plugins/open-sourcing/skills/open-sourcing/references/c-cpp.md",
+          "git_blob_sha": "14ce29a2b6447eeaa94a38c812711667943e9c85"
+        },
+        {
+          "path": "plugins/open-sourcing/skills/open-sourcing/references/go.md",
+          "git_blob_sha": "a6e1a6838a7aef3317e4e129028faecca646fe38"
+        },
+        {
+          "path": "plugins/open-sourcing/skills/open-sourcing/references/javascript.md",
+          "git_blob_sha": "ecc69062ce7e374874f031beb517d1f559d2e601"
+        },
+        {
+          "path": "plugins/open-sourcing/skills/open-sourcing/references/licensing.md",
+          "git_blob_sha": "54b635a982fef6a1b337e9d2ca713023544d810b"
+        },
+        {
+          "path": "plugins/open-sourcing/skills/open-sourcing/references/python.md",
+          "git_blob_sha": "7cfaa3a8f76f6537c6b89db7002062d6fbca56e2"
+        },
+        {
+          "path": "plugins/open-sourcing/skills/open-sourcing/references/ruby.md",
+          "git_blob_sha": "81ba3e66436a48cc09e148af28e9ba6384b43ae4"
+        },
+        {
+          "path": "plugins/open-sourcing/skills/open-sourcing/references/rust.md",
+          "git_blob_sha": "7446b2e4b7f21eb011e6e9f8276b300c40ce6c08"
+        },
+        {
+          "path": "plugins/open-sourcing/skills/open-sourcing/references/trailofbits.md",
+          "git_blob_sha": "e225a3bcce864c95f06af9105f9ddd6c889ec10c"
+        },
+        {
+          "path": "plugins/open-sourcing/skills/open-sourcing/scripts/check_readiness.sh",
+          "git_blob_sha": "f9a551699cda60a97e9fb644c7abda3ba1ffd0b3"
+        },
+        {
+          "path": "plugins/open-sourcing/skills/open-sourcing/scripts/detect_org.sh",
+          "git_blob_sha": "61d4ed6c3891c26a701cb0bb9585483f85b2b93d"
+        }
+      ],
+      "license": "CC-BY-SA-4.0",
+      "license_path": "LICENSE",
+      "review": {
+        "scope_verified": true,
+        "applicability": "Current public import checks",
+        "requirements": "Bash, Git and grep. Reviewed both shell helpers before running them locally.",
+        "access": "Reads paths, remotes, authorship and tags. No account, release or settings changes."
+      },
+      "installed": true
+    },
+    {
+      "name": "property-based-testing",
+      "repository": "https://github.com/trailofbits/skills",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "path": "plugins/property-based-testing/skills/property-based-testing",
+      "skill_blob_sha": "1cc39d8d8cba5955bf9c8d7c9a2aef348722a55e",
+      "status": "installed-local",
+      "scope": "plugins/property-based-testing/skills/property-based-testing",
+      "files": [
+        {
+          "path": "plugins/property-based-testing/skills/property-based-testing/README.md",
+          "git_blob_sha": "2c49678009a0e3e796a31dda185935497dec450a"
+        },
+        {
+          "path": "plugins/property-based-testing/skills/property-based-testing/SKILL.md",
+          "git_blob_sha": "1cc39d8d8cba5955bf9c8d7c9a2aef348722a55e"
+        },
+        {
+          "path": "plugins/property-based-testing/skills/property-based-testing/agents/openai.yaml",
+          "git_blob_sha": "fdde0c37ebd8f31ea34fd945a0c3b784d51defe7"
+        },
+        {
+          "path": "plugins/property-based-testing/skills/property-based-testing/assets/trail-of-bits-mark.svg",
+          "git_blob_sha": "7cd6e7ca7348897984f2498f301a888bb2f3ca71"
+        },
+        {
+          "path": "plugins/property-based-testing/skills/property-based-testing/references/generating.md",
+          "git_blob_sha": "0133ccd27580a6f68d662807832de67cb1d91514"
+        },
+        {
+          "path": "plugins/property-based-testing/skills/property-based-testing/references/interpreting-failures.md",
+          "git_blob_sha": "10aeac48d239da352206b8c49f72ee776e5ca5be"
+        },
+        {
+          "path": "plugins/property-based-testing/skills/property-based-testing/references/libraries.md",
+          "git_blob_sha": "6b9964a46c014f5ecee78cd356fb0bdc4cbcd830"
+        },
+        {
+          "path": "plugins/property-based-testing/skills/property-based-testing/references/refactoring.md",
+          "git_blob_sha": "d4be7fb1fd4f00e53fde109254dd6dc937248011"
+        },
+        {
+          "path": "plugins/property-based-testing/skills/property-based-testing/references/reviewing.md",
+          "git_blob_sha": "a2ca783a7dabaece9e383f0ace972bb4fe2f7881"
+        }
+      ],
+      "license": "CC-BY-SA-4.0",
+      "license_path": "LICENSE",
+      "review": {
+        "scope_verified": true,
+        "applicability": "Current and future JS testing",
+        "requirements": "Guidance for generated test inputs and independent oracles. No generator package added.",
+        "access": "Local code and tests. Ask before adding a dependency."
+      },
+      "installed": true
+    },
+    {
+      "name": "regression-hunt",
+      "repository": "https://github.com/trailofbits/skills",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "path": "plugins/regression-hunt/skills/regression-hunt",
+      "skill_blob_sha": "b76d396a093c078dace9acb80007f92bd18e4360",
+      "status": "incompatible",
+      "scope": "plugins/regression-hunt",
+      "files": [
+        {
+          "path": "plugins/regression-hunt/.claude-plugin/plugin.json",
+          "git_blob_sha": "2d01cca1455ba754c3a0f96e919093d42ebfcabd"
+        },
+        {
+          "path": "plugins/regression-hunt/.gitignore",
+          "git_blob_sha": "8b7e8f67220bf1f617fa4cbc8d04175006766caa"
+        },
+        {
+          "path": "plugins/regression-hunt/README.md",
+          "git_blob_sha": "32278b72cfd2a69f1b6134e9c5cbe2b02c466c2c"
+        },
+        {
+          "path": "plugins/regression-hunt/docs/regression-definition.md",
+          "git_blob_sha": "4428f97bad958dba3b13f262ada92586f49ec55f"
+        },
+        {
+          "path": "plugins/regression-hunt/docs/report-definitions.md",
+          "git_blob_sha": "9ac599c3f0cb952574f17a3cbc25d2eaef7d69ab"
+        },
+        {
+          "path": "plugins/regression-hunt/docs/system-flow.md",
+          "git_blob_sha": "133cc887369374755a11c6507e3cfa1e6d405430"
+        },
+        {
+          "path": "plugins/regression-hunt/examples/changes.txt",
+          "git_blob_sha": "94801e3a038ee3e11db5cfc7b5b0f7a903e83375"
+        },
+        {
+          "path": "plugins/regression-hunt/examples/request.md",
+          "git_blob_sha": "5088435f990e98e813dbc1625ef99ed2d86c3628"
+        },
+        {
+          "path": "plugins/regression-hunt/pyproject.toml",
+          "git_blob_sha": "5eaff44ab4a087fe02ce3a656146a703d2dd16a0"
+        },
+        {
+          "path": "plugins/regression-hunt/references/evidence.md",
+          "git_blob_sha": "4506ba9fddb76da074e45939a9a599e7e5a7f410"
+        },
+        {
+          "path": "plugins/regression-hunt/scripts/evidence.py",
+          "git_blob_sha": "6b02b805cc2054047ff3c2012003fac8d9e6c2a6"
+        },
+        {
+          "path": "plugins/regression-hunt/scripts/registry.py",
+          "git_blob_sha": "b828092465b1feb9e1425bec21ec9d24fe3c32ad"
+        },
+        {
+          "path": "plugins/regression-hunt/scripts/report.py",
+          "git_blob_sha": "3716b5ead3e97c6b2be9b9a547bfc78914be95f4"
+        },
+        {
+          "path": "plugins/regression-hunt/scripts/runtime.py",
+          "git_blob_sha": "a68bd56cb885d794dda3f77e8172860426f006b4"
+        },
+        {
+          "path": "plugins/regression-hunt/scripts/snapshot.py",
+          "git_blob_sha": "b8d6f2015f6cac8c7a3cf737d2d7f9bd5abb037b"
+        },
+        {
+          "path": "plugins/regression-hunt/skills/adjudicate-regression/SKILL.md",
+          "git_blob_sha": "200ab2eba725c595ab4144019f38601708a07c84"
+        },
+        {
+          "path": "plugins/regression-hunt/skills/hunt-regressions/SKILL.md",
+          "git_blob_sha": "94de364ae8ace4ebe40391f585b2fd722377048d"
+        },
+        {
+          "path": "plugins/regression-hunt/skills/prepare-regression/SKILL.md",
+          "git_blob_sha": "fd92fdbe962ad5a3f3e8e9d21a87bdc6ad7d899e"
+        },
+        {
+          "path": "plugins/regression-hunt/skills/regression-hunt/SKILL.md",
+          "git_blob_sha": "b76d396a093c078dace9acb80007f92bd18e4360"
+        },
+        {
+          "path": "plugins/regression-hunt/skills/regression-hunt/agents/openai.yaml",
+          "git_blob_sha": "59494554007d946f8912fae8bd89c7e81b226e4a"
+        },
+        {
+          "path": "plugins/regression-hunt/skills/replay-regression/SKILL.md",
+          "git_blob_sha": "adca20f89691b7d5e0a71ce4509ca7192f85d149"
+        },
+        {
+          "path": "plugins/regression-hunt/skills/report-regressions/SKILL.md",
+          "git_blob_sha": "0cbc7ff6516953d5207e8c13ea796f4c5f6a0b58"
+        },
+        {
+          "path": "plugins/regression-hunt/skills/reproduce-regression/SKILL.md",
+          "git_blob_sha": "ad4d59c011733f5c4cc26b4a52f54dfcb1bdc182"
+        },
+        {
+          "path": "plugins/regression-hunt/tests/test_evidence.py",
+          "git_blob_sha": "7e2fd7bfcfe8ac12a1dd793b6d8318fbe5e13c5e"
+        },
+        {
+          "path": "plugins/regression-hunt/tests/test_registry.py",
+          "git_blob_sha": "ad033262a9e5f3d8ca18954320cb5905d7d873e9"
+        },
+        {
+          "path": "plugins/regression-hunt/tests/test_report.py",
+          "git_blob_sha": "34dbcf5d2ed2d7f87db6af9d8350a526914f8c29"
+        },
+        {
+          "path": "plugins/regression-hunt/tests/test_snapshot.py",
+          "git_blob_sha": "c1dc57a94f623706531f0c4bc4f2bcaade50297e"
+        },
+        {
+          "path": "plugins/regression-hunt/uv.lock",
+          "git_blob_sha": "5e1f5c9e04c1a700bb8c78645bf248a4ea77d95a"
+        }
+      ],
+      "license": "CC-BY-SA-4.0",
+      "license_path": "LICENSE",
+      "review": {
+        "scope_verified": true,
+        "applicability": "Future regression investigations",
+        "requirements": "Full 28-file plugin reviewed. Requires Python 3.13+, uv, Git with check-attr --source, POSIX locks and independent host dispatch. Default Python here is 3.12.",
+        "access": "Requires isolated evidence, distinct agents and authorized execution. No helpers or campaigns run."
+      },
+      "installed": false
+    },
+    {
+      "name": "second-opinion",
+      "repository": "https://github.com/trailofbits/skills",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "path": "plugins/second-opinion/skills/second-opinion",
+      "skill_blob_sha": "097c58848b5fec073008f55dc3f20c696f176e89",
+      "status": "approval-required",
+      "scope": "plugins/second-opinion/skills/second-opinion",
+      "files": [
+        {
+          "path": "plugins/second-opinion/skills/second-opinion/SKILL.md",
+          "git_blob_sha": "097c58848b5fec073008f55dc3f20c696f176e89"
+        },
+        {
+          "path": "plugins/second-opinion/skills/second-opinion/agents/openai.yaml",
+          "git_blob_sha": "551c0dd6009b1b05f7789de556a8638039e0a319"
+        },
+        {
+          "path": "plugins/second-opinion/skills/second-opinion/assets/trail-of-bits-mark.svg",
+          "git_blob_sha": "7cd6e7ca7348897984f2498f301a888bb2f3ca71"
+        },
+        {
+          "path": "plugins/second-opinion/skills/second-opinion/references/antigravity-invocation.md",
+          "git_blob_sha": "d959021ac5061ae233378414d0eb690565416ae0"
+        },
+        {
+          "path": "plugins/second-opinion/skills/second-opinion/references/codex-invocation.md",
+          "git_blob_sha": "232cf85fd7a7c77e0113b78355c8b373866af938"
+        },
+        {
+          "path": "plugins/second-opinion/skills/second-opinion/references/codex-review-schema.json",
+          "git_blob_sha": "56a70f24a09ad85bcacd6acf583106598bc0df38"
+        },
+        {
+          "path": "plugins/second-opinion/skills/second-opinion/references/gemini-invocation.md",
+          "git_blob_sha": "6f900583f0a8add143058f60dfa198744a30ada9"
+        },
+        {
+          "path": "plugins/second-opinion/skills/second-opinion/references/review-input.md",
+          "git_blob_sha": "e45e63aa0d14b726c191e322d78c212ea5950540"
+        }
+      ],
+      "license": "CC-BY-SA-4.0",
+      "license_path": "LICENSE",
+      "review": {
+        "scope_verified": true,
+        "applicability": "Only for an approved external review",
+        "requirements": "Requires the chosen provider CLI and account.",
+        "access": "Explicit founder approval for provider and scope. No private or uncommitted code. No provider invoked."
+      },
+      "installed": false
+    },
+    {
+      "name": "spec-to-code-compliance",
+      "repository": "https://github.com/trailofbits/skills",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "path": "plugins/spec-to-code-compliance/skills/spec-to-code-compliance",
+      "skill_blob_sha": "b10d8a081c39dd8f89bdc0559da3074f367ec869",
+      "status": "incompatible",
+      "scope": "plugins/spec-to-code-compliance/skills/spec-to-code-compliance",
+      "files": [
+        {
+          "path": "plugins/spec-to-code-compliance/skills/spec-to-code-compliance/SKILL.md",
+          "git_blob_sha": "b10d8a081c39dd8f89bdc0559da3074f367ec869"
+        },
+        {
+          "path": "plugins/spec-to-code-compliance/skills/spec-to-code-compliance/agents/openai.yaml",
+          "git_blob_sha": "32286df47044c7f648c658c93f578f76bfe12bc2"
+        },
+        {
+          "path": "plugins/spec-to-code-compliance/skills/spec-to-code-compliance/assets/trail-of-bits-mark.svg",
+          "git_blob_sha": "7cd6e7ca7348897984f2498f301a888bb2f3ca71"
+        },
+        {
+          "path": "plugins/spec-to-code-compliance/skills/spec-to-code-compliance/resources/ANALYSIS_FORMAT.md",
+          "git_blob_sha": "6740d7d661b8c3c68f38bdb1352fc3eceaa28058"
+        },
+        {
+          "path": "plugins/spec-to-code-compliance/skills/spec-to-code-compliance/resources/DIVERGENCE_RUBRIC.md",
+          "git_blob_sha": "483ae02af20ad7eb33a3a10873baec906516ff92"
+        },
+        {
+          "path": "plugins/spec-to-code-compliance/skills/spec-to-code-compliance/resources/DOMAIN_NOTES.md",
+          "git_blob_sha": "632684bc8991da4642f0f79872024f190ccc9243"
+        },
+        {
+          "path": "plugins/spec-to-code-compliance/skills/spec-to-code-compliance/resources/WORKED_EXAMPLE.md",
+          "git_blob_sha": "20a299e12c94cd0eff78ee95ce232bf4796fcb2a"
+        }
+      ],
+      "license": "CC-BY-SA-4.0",
+      "license_path": "LICENSE",
+      "review": {
+        "scope_verified": true,
+        "applicability": "Later specification checks",
+        "requirements": "The locked directory omits the workflow and checker agent named by the entry point.",
+        "access": "Reference only. A compatible workflow host and approval would be required."
+      },
+      "installed": false
+    },
+    {
+      "name": "address-sanitizer",
+      "repository": "https://github.com/trailofbits/skills",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "path": "plugins/testing-handbook-skills/skills/address-sanitizer",
+      "skill_blob_sha": "d63e7624542dff969568452c2e4e072cf75e5b85",
+      "status": "deferred",
+      "scope": "plugins/testing-handbook-skills/skills/address-sanitizer",
+      "files": [
+        {
+          "path": "plugins/testing-handbook-skills/skills/address-sanitizer/SKILL.md",
+          "git_blob_sha": "d63e7624542dff969568452c2e4e072cf75e5b85"
+        },
+        {
+          "path": "plugins/testing-handbook-skills/skills/address-sanitizer/agents/openai.yaml",
+          "git_blob_sha": "614a6732d5eebb3359241fbff7379d3c27efca6e"
+        },
+        {
+          "path": "plugins/testing-handbook-skills/skills/address-sanitizer/assets/trail-of-bits-mark.svg",
+          "git_blob_sha": "7cd6e7ca7348897984f2498f301a888bb2f3ca71"
+        }
+      ],
+      "license": "CC-BY-SA-4.0",
+      "license_path": "LICENSE",
+      "review": {
+        "scope_verified": true,
+        "applicability": "Native code or unsafe FFI only",
+        "requirements": "Needs a compatible compiler and sanitizer runtime. No native target in this snapshot.",
+        "access": "An approved build and isolated test execution would be required."
+      },
+      "installed": false
+    },
+    {
+      "name": "cargo-fuzz",
+      "repository": "https://github.com/trailofbits/skills",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "path": "plugins/testing-handbook-skills/skills/cargo-fuzz",
+      "skill_blob_sha": "79f9d57933fca6e4da7225488850263f9c29a4eb",
+      "status": "deferred",
+      "scope": "plugins/testing-handbook-skills/skills/cargo-fuzz",
+      "files": [
+        {
+          "path": "plugins/testing-handbook-skills/skills/cargo-fuzz/SKILL.md",
+          "git_blob_sha": "79f9d57933fca6e4da7225488850263f9c29a4eb"
+        },
+        {
+          "path": "plugins/testing-handbook-skills/skills/cargo-fuzz/agents/openai.yaml",
+          "git_blob_sha": "e95b3df54e94f4780387652242a42a53baa1043e"
+        },
+        {
+          "path": "plugins/testing-handbook-skills/skills/cargo-fuzz/assets/trail-of-bits-mark.svg",
+          "git_blob_sha": "7cd6e7ca7348897984f2498f301a888bb2f3ca71"
+        }
+      ],
+      "license": "CC-BY-SA-4.0",
+      "license_path": "LICENSE",
+      "review": {
+        "scope_verified": true,
+        "applicability": "Only after a Rust crate exists",
+        "requirements": "Requires Cargo, nightly Rust and cargo-fuzz. No Rust toolchain introduced.",
+        "access": "Would build and run test targets and write local corpora under explicit limits."
+      },
+      "installed": false
+    },
+    {
+      "name": "writing-lean-proofs",
+      "repository": "https://github.com/trailofbits/skills",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "path": "plugins/writing-lean-proofs/skills/writing-lean-proofs",
+      "skill_blob_sha": "b81ac8009576ae1c7c74c00563ce64f7e0383a71",
+      "status": "deferred",
+      "scope": "plugins/writing-lean-proofs/skills/writing-lean-proofs",
+      "files": [
+        {
+          "path": "plugins/writing-lean-proofs/skills/writing-lean-proofs/SKILL.md",
+          "git_blob_sha": "b81ac8009576ae1c7c74c00563ce64f7e0383a71"
+        },
+        {
+          "path": "plugins/writing-lean-proofs/skills/writing-lean-proofs/references/anti-patterns.md",
+          "git_blob_sha": "a1b23e44d52c60c05fc1a8343ff54b0ee7b18a58"
+        },
+        {
+          "path": "plugins/writing-lean-proofs/skills/writing-lean-proofs/references/library-design.md",
+          "git_blob_sha": "a367fb15b8c965ee3181afab030a4a352900ae02"
+        },
+        {
+          "path": "plugins/writing-lean-proofs/skills/writing-lean-proofs/references/linting.md",
+          "git_blob_sha": "8da3d7f2d6b1da5f136ebfcbcfa76438d35f4cc6"
+        },
+        {
+          "path": "plugins/writing-lean-proofs/skills/writing-lean-proofs/references/llm-techniques.md",
+          "git_blob_sha": "bc2ecd7ca4358ecb47a93661f58555a774ae6511"
+        },
+        {
+          "path": "plugins/writing-lean-proofs/skills/writing-lean-proofs/references/naming-conventions.md",
+          "git_blob_sha": "a1a013092df1e24d3439cb3dc5090e78b35e0a26"
+        },
+        {
+          "path": "plugins/writing-lean-proofs/skills/writing-lean-proofs/references/performance.md",
+          "git_blob_sha": "7ae5c32f58defc697a0604a35be604aa121a4848"
+        },
+        {
+          "path": "plugins/writing-lean-proofs/skills/writing-lean-proofs/references/proof-style.md",
+          "git_blob_sha": "297af13e77af421d14b8c5bdfe668e01b2596ce1"
+        },
+        {
+          "path": "plugins/writing-lean-proofs/skills/writing-lean-proofs/references/tactics.md",
+          "git_blob_sha": "7d83ffe68be193a3945f2aef19b0aa1190957ac3"
+        }
+      ],
+      "license": "CC-BY-SA-4.0",
+      "license_path": "LICENSE",
+      "review": {
+        "scope_verified": true,
+        "applicability": "Only after formal scope approval",
+        "requirements": "Needs a Lean 4 project with pinned dependencies and Lake. No formal target here.",
+        "access": "Only approved local proof builds and checks."
+      },
+      "installed": false
+    },
+    {
+      "name": "gh-fix-ci",
+      "repository": "https://github.com/openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/gh-fix-ci",
+      "skill_blob_sha": "76bdeb6a7bff93cbe924c0652f1fd7a3c3ffc46c",
+      "status": "blocked",
+      "scope": "skills/.curated/gh-fix-ci",
+      "files": [
+        {
+          "path": "skills/.curated/gh-fix-ci/LICENSE.txt",
+          "git_blob_sha": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352"
+        },
+        {
+          "path": "skills/.curated/gh-fix-ci/SKILL.md",
+          "git_blob_sha": "76bdeb6a7bff93cbe924c0652f1fd7a3c3ffc46c"
+        },
+        {
+          "path": "skills/.curated/gh-fix-ci/agents/openai.yaml",
+          "git_blob_sha": "262bd70c8214ffc8fcc698465a8122d69066fe4f"
+        },
+        {
+          "path": "skills/.curated/gh-fix-ci/assets/github-small.svg",
+          "git_blob_sha": "828e9d9d1d29e1a525a1aeee5eb1e4162249c77e"
+        },
+        {
+          "path": "skills/.curated/gh-fix-ci/assets/github.png",
+          "git_blob_sha": "e23dbe59099a594c06a46081ce48b82aa409b0e7"
+        },
+        {
+          "path": "skills/.curated/gh-fix-ci/scripts/inspect_pr_checks.py",
+          "git_blob_sha": "06cd03c5fc61c784d082e1c25a533c94e0912b3f"
+        }
+      ],
+      "license": "Apache-2.0",
+      "license_path": "skills/.curated/gh-fix-ci/LICENSE.txt",
+      "review": {
+        "scope_verified": true,
+        "applicability": "Only for failing GitHub Actions PR checks",
+        "requirements": "Python and authenticated gh with suitable repository and Actions access. No authenticated gh CLI in this checkout.",
+        "access": "Read minimal logs privately. Founder approval is mandatory before implementing a proposed fix."
+      },
+      "installed": false
+    }
+  ],
+  "special_rules": {
+    "second-opinion": "Do not send code or uncommitted changes to external services without explicit founder approval.",
+    "regression-hunt": "Import complete companion plugin dependencies instead of only the SKILL.md directory; adapt integrations and review scripts.",
+    "gh-fix-ci": "Follow approval gate before applying any proposed CI fix.",
+    "address-sanitizer": "Only when native code or unsafe FFI is present.",
+    "cargo-fuzz": "Only if a Rust crate exists.",
+    "writing-lean-proofs": "Only after Lean/formal verification scope is approved."
+  },
+  "verified_source_files": 92,
+  "repository_licenses": [
+    {
+      "repository": "https://github.com/trailofbits/skills",
+      "path": "LICENSE",
+      "git_blob_sha": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "input_lock_sha256": "33ff3e30382820d5668f573dd5fd15e9e8cbea253e9a080ab1a0b1fe50a44d6a",
+  "verification": {
+    "date": "2026-12-23",
+    "hash": "Git blob SHA-1 over unmodified bytes",
+    "source_directories": 10,
+    "files_in_scopes": 91,
+    "additional_license_files": 1,
+    "initially_present_in_checkout": [],
+    "installed_in_checkout": [
+      "property-based-testing",
+      "open-sourcing"
+    ],
+    "chatgpt_installation": "unverified",
+    "global_installation": false,
+    "external_review": false
+  }
+}
