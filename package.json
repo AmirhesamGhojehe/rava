@@ -1,0 +1,17 @@
+{
+  "name": "rava-lang",
+  "version": "0.3.0",
+  "private": true,
+  "description": "A small programming language that shows the arithmetic behind its answers, with English and Persian syntax.",
+  "license": "GPL-2.0-only",
+  "type": "commonjs",
+  "main": "./rava.js",
+  "bin": { "rava": "./cli.js" },
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node test.js && node --test tests/*.test.js && node scripts/build.js --check && node scripts/docs-test.js",
+    "bench": "node scripts/bench.js",
+    "build": "node scripts/build.js",
+    "start": "node cli.js examples/01-profit.rava"
+  }
+}

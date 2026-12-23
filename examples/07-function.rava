@@ -1,0 +1,7 @@
+fn net(p, c, n) = (p - c) * n
+
+a = net(80, 50, 4)
+b = net(90, 60, 2)
+
+why a
+why b

@@ -1,0 +1,8 @@
+sales = [80, 120, 60]
+total = 0
+
+for amount in sales
+    total = total + amount
+end
+
+show total

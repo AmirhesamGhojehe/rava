@@ -1,0 +1,5 @@
+orders = csv()
+large = orders[orders.qty >= 5]
+
+show large
+show sum(large.price * large.qty)

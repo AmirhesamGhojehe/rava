@@ -1,0 +1,122 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const {spawnSync}=require('node:child_process');
+const Rava=require('./rava.js');
+let n=0;
+function test(name,tryIt){
+  try{tryIt();n++;}catch(e){console.error('Failed:',name);throw e;}
+}
+function value(src,...expected){
+  test(src,()=>assert.deepEqual(Rava.run(src).map(r=>r.text),expected));
+}
+function error(src,pattern,row=1){
+  test(src,()=>assert.throws(()=>Rava.run(src),e=>e instanceof Rava.RavaError&&e.line===row&&pattern.test(e.message)));
+}
+value('x = 2 + 3 * 4','14');
+value('show (2 + 3) * 4','20');
+value('20 / 4 / 5','1');
+value('20 - 4 - 5','11');
+value('-4 * -2','8');
+value('0.1 + 0.2 == 0.3','true');
+value('show 1 / 3 * 3','1');
+value('a=1/3\nshow a','≈ 0.333333333333');
+value('show round(-1.005,2)','-1.01');
+value('show round(2.675,2)','2.68');
+value('show round(3.14)','3');
+value('show abs([-3,2,0])','[3, 2, 0]');
+value('show "a" + "b" # test','ab');
+value('show "if"\nshow "else"\nshow "end"','if','else','end');
+value('show "a # b"','a # b');
+value('show ۴٫۵ × ۲ ÷ ٣','3');
+value('فروش = ۱۳\nچرا فروش + ۷','20');
+value('نمایش «سلام»','سلام');
+value('ميزان = ۵\nنمایش میزان','5');
+value('جمع([۱، ۲، ۳])','6');
+value('show count([])','0');
+value('show sum([])','0');
+value('sum(range(1,100))','5050');
+value('range(4,1)','[4, 3, 2, 1]');
+value('range(5,5)','[5]');
+value('show min([4,1,7])\nshow max([4,1,7])','1','7');
+value('x=[3,8,2]\nshow x[1]\nshow x[3]','3','2');
+value('x=[13,9,15,2]\nshow x[x > 9]','[13, 15]');
+value('x=[13,9,15,2]\nshow x[x < 0]','[]');
+value('show [1,2,3] + 1','[2, 3, 4]');
+value('10 - [1,2,3]','[9, 8, 7]');
+value('check 5 >= 3 and not 2 != 2','true');
+value('false and 4/0 > 0','false');
+value('true or missing','true');
+value('test = 3\nif test >= 3\nshow "ok"\nelse\nshow "no"\nend','ok');
+value('if false\nshow bad\nelse\nshow 1\nend','1');
+value('اگر درست\nنمایش ۸\nوگرنه\nنمایش ۱\nپایان','8');
+value('برای عدد در بازه(۱،۳)\nنمایش عدد\nپایان','1','2','3');
+value('x=5\nfor x in [1,2]\nshow x\nend\nshow x','1','2','5');
+value('total=0\nfor i in [3,4]\nfor j in [1,2]\ntotal=total+i*j\nend\nend\nshow total','21');
+value('fn add(a,b) = a + b\nfn twice(x)=add(x,x)\nshow twice(9)','18');
+value('x = 7\nfn plus(x) = x + 1\nshow plus(3)\nshow x','4','7');
+value('تابع دوبرابر(ن) = ن × ۲\nچرا دوبرابر(۵)','10');
+value('  # blank\r\n\t \r\n');
+value('x=3\r\nshow x','3');
+value('show 999999999999999999999999999999 + 1','1000000000000000000000000000000');
+value('show 2 ≤ 4\nshow 2 ≠ 4\nshow 3 ≥ 4','true','true','false');
+value('show 5/(-2)','-2.5');
+value('x=4\nif x == 4\n for i in [3,4]\n if i != 3\n show i\n end\n end\nend','4');
+value('fn all() = 0.30\ncheck all() == 0.3','true');
+error('show 1/0',/صفر/);
+error('a=4\nshow a/0',/صفر/,2);
+error('if 1\nend',/شرط/);
+error('if true\nshow 1',/بسته/);
+error('else',/شرط/);
+error('end',/بلوک/);
+error('show (1+2',/لازم/);
+error('show "x',/متن/);
+error('show [] + [1]',/طول/);
+error('check 1 == 3',/انتظار/);
+error('range(1,2001)',/بازه/);
+error('chart [0,"hi"]',/عدد/);
+error('mean([])',/میانگین/);
+error('sum(1,2)',/ورودی/);
+error('a=[1,2]\nshow a[0]',/شماره/,2);
+error('x=[2,4]\nshow x[[true]]',/شرط/,2);
+error('show [1,2][[0,1]]',/شرط/);
+error('round(2.53,13)',/اعشار/);
+error('show "1" + 2',/عدد/);
+error('fn a(x,x) = x',/تکراری/);
+error('fn a(x) = a(x)\na(1)',/فراخوانی/);
+error('for a in range(1,2000)\nfor b in range(1,2000)\nx=a*b\nend\nend',/طولانی/,3);
+error('for n in range(1,251)\nshow n\nend',/خروجی/,2);
+error('show '+ '2'.repeat(90),/بزرگ/);
+error('show [[1]]',/یک‌بعدی/);
+error('show missing',/مقداری/);
+error('x = 1; y = 2',/علامت/);
+error('x = ',/کامل/);
+test('spelling',()=>assert.throws(()=>Rava.run('price=20\nshow pric'),e=>e.hint.includes('price')&&e.line===2&&e.column===6));
+test('snapshot after reassignment',()=>assert.deepEqual(Rava.run('x=5\ny=x*3\nx=1\nwhy y')[0].steps,['5 × 3']));
+test('proof',()=>assert.deepEqual(Rava.run('price=80\ncost=50\nqty=7\nwhy (price-cost)*qty')[0].steps,['(80 - 50) × 7','30 × 7']));
+test('no state leak',()=>{Rava.run('a=10');assert.throws(()=>Rava.run('show a'),Rava.RavaError);});
+const samples=['120','120','سود','260','135','[120, -30, 200, 30]','60','true','سلام دنیا','120','44','38','18','2668667000','[23, 14, 7]'];
+const dir=path.join(__dirname,'examples');
+fs.readdirSync(dir).filter(p=>p.endsWith('.rava')).sort().forEach((f,i)=>{
+  test(f,()=>assert.equal(Rava.run(fs.readFileSync(path.join(dir,f),'utf8'),{csv:fs.readFileSync(path.join(dir,'orders.csv'),'utf8')}).at(-1).text,samples[i]));
+});
+test('CLI stdin',()=>{
+ const p=spawnSync(process.execPath,[path.join(__dirname,'cli.js'),'-'],{input:'why 1+2',encoding:'utf8'});
+ assert.equal(p.status,0);assert.equal(p.stdout.trim(),'1 + 2\n= 3');
+});
+test('CLI file',()=>{
+ const p=spawnSync(process.execPath,[path.join(__dirname,'cli.js'),path.join(dir,'01-profit.rava')],{encoding:'utf8'});
+ assert.equal(p.status,0);assert.match(p.stdout,/30 × 4/);assert.match(p.stdout,/120/);
+});
+test('CLI errors',()=>{
+ const p=spawnSync(process.execPath,[path.join(__dirname,'cli.js'),'-'],{input:'show 1/0',encoding:'utf8'});
+ assert.equal(p.status,1);assert.match(p.stderr,/صفر/);
+});
+test('proof carried with alias',()=>assert.deepEqual(Rava.run('x=2*4\ny=x\nx=1\nwhy y')[0].steps,['2 × 4']));
+value('price = [80,60,90,70]\ncost=[50,70,50,40]\nqty=[4,3,5,1]\nshow sum((price-cost)*qty)','320');
+value('sales = [80,120,90,150]\nshow mean(sales[sales >= 90])','120');
+value('show 1/100000 + 0.00002','0.00003');
+error('show 2 + \n',/کامل/);
+value('fn profit(price,cost,qty)=(price-cost)*qty\nshow profit(80,50,7)','210');
+console.log(n+' tests passed.');

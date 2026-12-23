@@ -1,0 +1,6 @@
+orders = csv()
+profit = (orders.price - orders.cost) * orders.qty
+cities = group(orders.city, profit)
+
+show cities
+why sum(profit)

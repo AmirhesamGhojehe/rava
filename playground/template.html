@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>رَوا | Rava — زبان برنامه‌نویسی</title>
+<style>
+@@FONTS@@
+*{box-sizing:border-box}
+:root{--ink:#101115;--gray:#565961;--blue:#112af3;--edge:#979a9f;--lite:#d5d7dd;--paper:#f8f8f6;--purple:#8e1aca;--red:#b22b20;--fa:raFa,Tahoma,Arial,sans-serif;--mono:raMono,raFa,monospace;--u:clamp(9px,min(1vw,1.52vh),15.36px);--font:calc(1.76 * var(--u));--gap:calc(1.8 * var(--u));--editor:calc(2.39 * var(--u));--lh:calc(4.12 * var(--u));--gutter:calc(4.65 * var(--u));--panel:calc(32.9 * var(--u));--top:calc(1.16 * var(--u))}
+body{margin:0;color:var(--ink);background:var(--paper);font:400 var(--font)/1.8 var(--fa);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button{color:inherit;font:inherit;line-height:1.55;border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer;padding:0;min-height:42px;font-weight:700;touch-action:manipulation;border-radius:8px;transition:background .15s,color .15s}
+button:hover{color:var(--blue)}button:focus-visible,summary:focus-visible{outline:3px solid #6784ff;outline-offset:3px}button:active{transform:translateY(1px)}
+button:disabled{opacity:.42;cursor:default}
+svg{display:block;width:1.39em;height:1.39em;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+svg.defs{position:absolute;height:0;width:0;overflow:hidden}
+code,kbd{font-family:var(--mono);unicode-bidi:isolate;direction:ltr}
+main{width:min(94.6vw,calc(94.6 * var(--u)));margin:auto;padding-bottom:calc(2.6 * var(--u))}
+header,.subject,.toolbar,.footer ,.links,.toolset,.brand,.pane-title,.hint,.diahead{display:flex;align-items:center}
+header,.subject,.toolbar,.footer,.diahead{justify-content:space-between}
+header{height:calc(7.5 * var(--u));border-bottom:1px solid #6b6d72;margin-inline:.46em;padding-inline:.1em}
+.brand{font-family:raLatin,Arial,sans-serif;font-size:calc(4.85 * var(--u));font-weight:700;letter-spacing:-.018em;line-height:1;color:#050505;transform:scaleX(1.05);transform-origin:left center;-webkit-text-stroke:.052em}
+.brand i{width:.264em;height:.264em;margin-left:.09em;border-radius:50%;background:var(--blue);align-self:flex-end;margin-bottom:.156em}
+.links{gap:calc(4.6 * var(--u))}.links svg{width:1.58em;height:1.58em}.links button{gap:.65em}
+.subject{min-height:calc(9.8 * var(--u));gap:14px;padding-inline:.3em}
+h1{font-size:calc(4.42 * var(--u));line-height:1.5;margin:0;font-weight:700;letter-spacing:0;-webkit-text-stroke:.025em;color:#080809}
+.outlined{border:1.5px solid var(--ink);padding:.34em .87em;border-radius:.51em;gap:.8em}.outlined:hover{border-color:var(--blue)}
+.outlined svg{width:1.15em;height:1.15em;stroke-width:2}
+.workspace{display:grid;grid-template-columns:54.4% 45.6%;direction:ltr;background:#fff;border:1.3px solid #888c93;border-radius:calc(1.17 * var(--u));overflow:hidden}
+section{min-width:0;direction:rtl}
+.source{border-inline-start:1px solid var(--edge)}
+.toolbar{height:calc(5.96 * var(--u));padding-inline:var(--gap);border-bottom:1px solid var(--edge);background:#fefefe;color:#4e5056}
+.toolset{direction:ltr;gap:calc(1.65 * var(--u))}
+.pane-title{gap:.73em;font-weight:700}
+.pane-title svg{width:1.47em;height:1.47em}
+.run{border-radius:calc(.74 * var(--u));padding:.29em .92em;min-height:calc(4 * var(--u));direction:rtl;gap:.78em;background:var(--blue);color:white}
+.run:hover{background:#0820bf;color:white}.run svg{fill:currentColor;stroke-width:1.2;width:1.04em;height:1.04em}
+#reset{width:1.9em;min-width:40px}
+.live{gap:.46em;padding:.2em .24em}
+.live:before{content:"";width:.58em;height:.58em;background:var(--blue);border-radius:50%}
+.live[aria-pressed=false]:before{background:#a7aab0}
+.edit{direction:ltr;display:grid;grid-template-columns:var(--gutter) minmax(0,1fr);height:var(--panel);position:relative}
+.edit:focus-within{box-shadow:inset 0 0 0 2px #2448ff66}
+#lines{font:400 calc(1.81 * var(--u))/var(--lh) var(--mono);text-align:right;padding-top:var(--top);color:#81838c;overflow:hidden;user-select:none;border-right:1px solid #e4e6ec}
+#lines>div{height:var(--lh);padding-right:calc(1.28 * var(--u))}
+#lines .wrong{background:#ffe5de;color:var(--red)}
+.pad{position:relative;overflow:hidden}
+#ink,#editor{position:absolute;inset:0;display:block;font:400 var(--editor)/var(--lh) var(--mono);letter-spacing:0;tab-size:4;white-space:pre;padding:var(--top) calc(1.75 * var(--u));margin:0;border:0;text-align:start;overflow:auto;resize:none;unicode-bidi:plaintext;background:transparent;font-kerning:none;font-variant-ligatures:none;font-feature-settings:"liga" 0;overflow-wrap:normal;width:100%;height:100%;border-radius:0;-webkit-appearance:none;scrollbar-width:none}
+#editor{z-index:2;caret-color:#101021;color:transparent;-webkit-text-fill-color:transparent;outline:0}
+#editor::selection{background:rgba(38,91,255,.21);color:transparent}#editor::-webkit-scrollbar,#ink::-webkit-scrollbar{display:none}
+#ink{pointer-events:none;color:#090a0d;overflow:hidden}
+.num{color:var(--blue)}.kw{color:var(--purple);text-shadow:.02em 0 currentColor}.op{color:#56565c}.comment{color:#66726a}.text{color:#15714a}
+#result{height:var(--panel);overflow:auto;direction:rtl;text-align:center;padding:calc(1.34 * var(--u)) var(--gap);font-family:var(--mono)}
+.record{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.2em}
+.record+.record{border-top:1px solid #e4e4e5}
+.record>*,.barlist,.value{max-width:100%}
+.tag{color:#5d5e64;font:400 calc(2.24 * var(--u))/1.55 var(--mono);overflow-wrap:anywhere}
+.value{font-size:calc(2.4 * var(--u));line-height:1.48;white-space:pre-wrap;overflow-wrap:anywhere}
+.number{color:#040406;font:700 calc(12.1 * var(--u))/1.11 raLatin,Arial,sans-serif;letter-spacing:-.035em;-webkit-text-stroke:.025em;font-variant-numeric:tabular-nums;padding-right:.055em}
+.proof{direction:ltr;width:73%;margin-top:calc(1.88 * var(--u));padding-top:calc(1.22 * var(--u));border-top:1px solid #aeb0b6;text-align:center;font-size:calc(2.24 * var(--u));line-height:1.7;color:#292a31;white-space:pre-wrap;overflow-wrap:anywhere}
+.proof.long{width:100%;font-size:calc(1.55 * var(--u))}
+.footprint{display:inline-block;text-align:left;max-width:100%}
+#result.multi .record{min-height:auto;padding:.66em 0}
+#result.multi .tag{font-size:.87em}#result.multi .value{font-size:1.22em;letter-spacing:0}
+#result.multi .proof{margin:0;padding:0;border:0;font-size:.88em;width:100%}
+details.history{width:100%;margin-top:.55em;font:400 .84em/1.7 var(--fa)}
+.history summary{font-weight:700;color:var(--blue);cursor:pointer;padding:.33em .1em}
+.history button{width:100%;display:grid;grid-template-columns:3em minmax(0,1fr);direction:ltr;gap:.45em;font:400 .99em var(--mono);text-align:left;padding:.38em .3em;border-bottom:1px solid #e6e7ea;border-radius:4px}
+.history button:hover{background:#f4f6ff}.history small{color:#636776}.history code{overflow-wrap:anywhere;white-space:pre-wrap}
+.history p{font-size:.94em;margin:.2em 0}
+#result.pulse{animation:flash .4s ease-out}
+@keyframes flash{from{background:#e8edff}to{background:#fff}}
+.message{font:.98em/1.97 var(--fa);text-align:right;white-space:normal;word-break:break-word}
+.message strong{font-size:1.05em;display:block;color:var(--red);margin-bottom:.55em}
+.message small{color:#575a64;display:block;margin:.56em 0;font-size:.83em}.message button{font-size:.76em;color:var(--blue);text-decoration:underline;text-underline-offset:.35em}
+.pass{color:#125d41;font:700 .94em var(--fa)}
+.barlist{width:100%;direction:ltr;list-style:none;padding:0;margin:0;font-size:.9em}
+.barlist li{display:grid;gap:.4em;grid-template-columns:2em 1fr minmax(2.6em,auto);align-items:center;padding:.34em 0;text-align:right}
+.barlist li span:first-child{color:#747780;text-align:left}
+.track{height:.98em;position:relative;border-radius:.16em;background:#f3f5ff}
+.track i{position:absolute;inset-block:0;border-radius:.16em;background:var(--blue)}
+.track:after{content:"";position:absolute;top:-.22em;bottom:-.22em;left:var(--zero,0);background:#a0a5b6;width:1px}
+.track i.neg{background:#c95440}
+.footer{min-height:calc(7.27 * var(--u));direction:rtl;border-top:1px solid var(--edge);grid-column:1/-1;gap:.8em;padding:.58em var(--gap);font-size:calc(1.77 * var(--u));font-weight:700}
+.hint{gap:.75em}
+.hint svg{font-size:1.37em;color:var(--blue);stroke-width:1.25}
+.hint code{font-size:.91em;font-weight:400;text-shadow:.02em 0}
+#next{color:var(--blue);white-space:nowrap}#next:hover{text-decoration:underline;text-underline-offset:.25em}
+dialog{border:none;background:white;color:var(--ink);padding:0;max-height:86vh;width:min(92vw,650px);border-radius:18px;box-shadow:0 12px 64px #090c261f;overflow:auto;font-size:17px}
+dialog::backdrop{background:#17182961;backdrop-filter:blur(3px)}
+.diahead{position:sticky;z-index:2;top:0;background:#fff;padding:18px 26px;border-bottom:1px solid var(--lite)}h2{font-size:1.42em;margin:0}
+.close{width:44px;background:var(--paper)}.close:hover{background:#ebeefe}
+.dialogbody{padding:18px 26px 26px}#choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#choices button{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;text-align:right;padding:.63em .86em;border:1px solid var(--lite);border-radius:10px}
+#choices button span{font:400 .9em var(--mono);color:#6b6e76}
+#choices button.selected{color:var(--blue);background:#f1f3ff;border-color:#95a4ff}
+#choices button:hover{border-color:var(--blue)}.openrow{padding-top:18px;color:var(--blue)}
+#guide{line-height:2}.guide p{margin:.48em 0}.guide h3{margin:1em 0 .11em}
+.guide pre{font:400 .94em/1.68 var(--mono);padding:.8em 1em;background:var(--paper);border-radius:8px;margin:.45em 0;overflow:auto;direction:ltr;text-align:left}
+.guide bdi,.guide code{font-size:.96em;color:var(--blue)}
+#status{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);direction:rtl;text-align:center;font:700 15px/1.7 var(--fa);background:#132041;color:#fff;padding:10px 24px;z-index:8;border-radius:12px;max-width:92vw;box-shadow:0 6px 20px #0001}
+@media(min-width:861px) and (max-height:675px){main{width:min(94.6vw,1100px)}}
+@media(max-width:860px){
+:root{--u:clamp(9px,1.8vw,11.1px);--panel:clamp(230px,36vh,340px);--font:17px;--lh:clamp(28px,5vw,39px);--editor:clamp(16px,2.95vw,22px);--gap:16px;--gutter:44px}
+main{width:min(93vw,680px)}header{height:78px;margin:0}.brand{font-size:44px}
+.subject{min-height:84px;padding:0}h1{font-size:34px}.workspace{grid-template-columns:100%;border-radius:14px}
+.source{border:0}.toolbar{height:56px}.dest .toolbar{border-top:1px solid var(--edge)}
+.pane-title{gap:.52em}.run{min-height:38px;border-radius:8px}.edit{height:clamp(202px,31vh,330px)}
+#lines{font-size:14px}#lines>div{padding-right:11px}
+#result{height:auto;min-height:162px;max-height:55vh;padding:14px}
+.number{font-size:72px}.tag{font-size:19px}.record{min-height:123px;gap:0}
+.proof{font-size:20px;margin-top:12px;padding-top:7px;line-height:1.42}.proof.long{font-size:16px}
+.value:not(.number){font-size:20px}.footer{min-height:74px;font-size:15px}.hint svg{font-size:19px}.links{gap:24px}
+}
+@media(max-width:525px){
+:root{--gutter:32px;--top:8px;--gap:12px;--lh:28px;--editor:16px;--font:15px}
+main{width:calc(100% - 24px);padding-bottom:16px}
+header{height:64px}.links{gap:15px;font-size:14.5px}.links button{gap:6px}.links svg{width:21px;height:21px}.brand{font-size:37px}
+.subject{min-height:74px}.outlined{padding:.37em .72em;min-height:39px;border-radius:9px;gap:.55em}h1{font-size:28px}
+.toolbar{height:51px}.run{font-size:15px;min-height:36px}.toolset{gap:7px}
+.edit{height:clamp(192px,27vh,244px)}#lines{font-size:13px}#lines>div{padding-right:8px}#editor,#ink{padding-inline:9px}
+#result{padding:10px 14px 14px;min-height:139px}.number{font-size:59px}.tag{font-size:17px}.proof{font-size:18px;line-height:1.47;width:81%}
+.footer{padding:10px 12px;flex-direction:column;align-items:stretch;gap:3px;font-size:14px}
+.hint{align-items:flex-start;gap:9px}.hint svg{font-size:17px;margin-top:1px}
+#next{align-self:flex-end;min-height:34px}.dialogbody,.diahead{padding:14px 16px}.dialogbody{font-size:15px}
+#choices{grid-template-columns:1fr;gap:6px}#choices button{padding-block:.55em}
+.guide pre{font-size:14px}
+}
+.data-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.45em 1.35em;margin:.2em 0 .95em;color:var(--blue)}
+.data-actions .outlined{color:var(--ink)}.data-actions:last-child{margin:1em 0 .1em}
+#dataSource{display:block;width:100%;height:clamp(128px,27vh,255px);padding:.8em;border:1px solid var(--edge);border-radius:8px;font:400 16px/1.65 var(--mono);resize:vertical;margin:.5em 0;white-space:pre;tab-size:5;color:var(--ink);background:#fafafa}
+.private,#dataInfo{font-size:.87em;color:var(--gray);margin:.4em 0;overflow-wrap:anywhere}
+#dataInfo.bad{color:var(--red)}
+#dataButton.loaded{color:var(--blue)}
+.gridview{direction:ltr;width:100%;max-height:calc(var(--panel)*.76);overflow:auto;border:1px solid var(--lite);border-radius:8px;text-align:left;background:#fff}
+.gridview table{width:100%;border-spacing:0;font:400 .82em/1.55 var(--mono);font-variant-numeric:tabular-nums}
+.gridview th,.gridview td{padding:.49em .68em;white-space:pre;border-bottom:1px solid #e8e9ef}
+.gridview th{position:sticky;top:0;background:#f2f4ff;color:#263879;text-align:left;font-weight:700}
+.gridview tr:last-child td{border-bottom:0}
+.gridview td.numeric,.gridview th.numeric{text-align:right}
+.gridview tr:hover td{background:#f8f9ff}
+.rowsinfo{font:.79em/1.5 var(--fa);color:var(--gray);margin:.25em 0}
+@media(max-width:525px){.links{gap:12px}.links button{gap:4px;font-size:13px}.links svg{width:18px;height:18px}.brand{font-size:32px}.gridview table{font-size:14px}.gridview th,.gridview td{padding:.45em .54em}}
+@media(max-width:370px){.links svg{display:none}.links{gap:17px}.brand{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){#ink{display:none}#editor{-webkit-text-fill-color:CanvasText;color:CanvasText}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-3-7.5-3-10-1v15c3-2.2 7-2 10 .8 3-2.8 7-3 10-.8V5c-2.5-2-7-2-10 1v14.8"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2.8v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m6.8 6.7-5.3 5.3 5.3 5.3M17.2 6.7l5.3 5.3-5.3 5.3M14 3 10 21"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M4.6 3.5a1 1 0 0 1 1.52-.87l14 8.5a1 1 0 0 1 0 1.74l-14 8.5a1 1 0 0 1-1.52-.87Z"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M9 4.5 3.5 10 9 15.5M4 10h10.5c8 0 8 10.1 0 10.1H13"/></symbol>
+<symbol id="console" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="m6 8 4 4-4 4m7 0h4.5"/></symbol>
+<symbol id="hint" viewBox="0 0 24 24"><path d="M9 18c0-2.7-3.1-3.1-3.1-7.2a6.1 6.1 0 1 1 12.2 0c0 4.1-3.1 4.5-3.1 7.2v1H9zm1 4h4M12 1v1.3M3.9 3.1l1.5 1.5m13.2 0 1.5-1.5M1 10h2.1M21 10h2"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+</defs></svg>
+<main>
+<header>
+<div class="links"><button id="help"><svg aria-hidden="true"><use href="#book"/></svg>راهنما</button>
+<button id="dataButton" aria-haspopup="dialog">داده‌ها</button>
+<button id="save"><svg aria-hidden="true"><use href="#download"/></svg>ذخیره</button></div>
+<div class="brand" dir="ltr" aria-label="Rava">rava<i></i></div>
+</header>
+<div class="subject"><h1 id="subject">سود فروش</h1><button id="examples" class="outlined" aria-haspopup="dialog">مثال‌ها<svg aria-hidden="true"><use href="#down"/></svg></button></div>
+<div class="workspace">
+<section class="source" aria-label="ویرایش کد">
+<div class="toolbar">
+<label class="pane-title" for="editor"><svg aria-hidden="true"><use href="#code"/></svg>کد</label>
+<div class="toolset">
+<button id="run" class="run" title="اجرای کد با Ctrl یا ⌘ و Enter">اجرا<svg aria-hidden="true"><use href="#play"/></svg></button>
+<button id="reset" title="بازگردانی کد اولیه" aria-label="بازگردانی کد اولیه"><svg aria-hidden="true"><use href="#undo"/></svg></button>
+</div></div>
+<div class="edit">
+<div id="lines" aria-hidden="true"></div>
+<div class="pad"><pre id="ink" dir="ltr" aria-hidden="true"></pre><textarea id="editor" maxlength="24000" dir="ltr" wrap="off" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-describedby="hintText" aria-keyshortcuts="Control+Enter Meta+Enter"></textarea></div>
+</div>
+</section>
+<section class="dest" aria-label="نتیجهٔ برنامه">
+<div class="toolbar">
+<div class="pane-title"><svg aria-hidden="true"><use href="#console"/></svg>نتیجه</div>
+<button id="live" class="live" aria-label="اجرای زنده" aria-pressed="true" title="روشن یا خاموش کردن اجرای خودکار">زنده</button>
+</div>
+<div id="result" aria-live="polite" aria-atomic="true" tabindex="0"></div>
+</section>
+<div class="footer"><div class="hint"><svg aria-hidden="true"><use href="#hint"/></svg><span id="hintText"></span></div>
+<button id="next"><svg aria-hidden="true"><use href="#left"/></svg>مثال بعدی</button></div>
+</div>
+<noscript>برای اجرای مفسر، فایل را در مرورگری باز کن که جاوااسکریپت آن فعال باشد.</noscript>
+</main>
+<dialog id="picker" aria-labelledby="pickTitle">
+<div class="diahead"><h2 id="pickTitle">مثال‌ها</h2><button class="close" aria-label="بستن"><svg><use href="#close"/></svg></button></div>
+<div class="dialogbody"><div id="choices"></div>
+<div class="openrow"><button id="openFile">باز کردن فایل <bdi dir="ltr">.rava</bdi></button><input id="load" type="file" accept=".rava,.txt,text/plain" hidden></div></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+<div class="diahead"><h2 id="guideTitle">راهنمای رَوا</h2><button class="close" aria-label="بستن"><svg><use href="#close"/></svg></button></div>
+<div class="dialogbody guide">
+<p>داخل کد کلیک کن و یک عدد را تغییر بده. در حالت «زنده» نتیجه خودکار عوض می‌شود. برای اجرای دستی روی «زنده» بزن و بعد دکمهٔ «اجرا» را بزن.</p>
+<h3>اولین برنامه</h3>
+<p>در هر خط یک دستور بنویس. با <code>=</code> یک مقدار را به یک نام می‌دهی. متن را بین دو گیومه بگذار. بعد از <code>#</code> می‌توانی یادداشت بنویسی.</p>
+<pre>name = "دنیا"
+show "سلام " + name</pre>
+<h3>جواب از کجا آمده؟</h3>
+<p>با <code>show</code> جواب را ببین. با <code>why</code> مقدارهایی را هم ببین که در محاسبه به کار رفته‌اند. اگر هیچ دستوری برای نمایش ننویسی، آخرین مقدار ذخیره‌شده نشان داده می‌شود.</p>
+<pre>price = 80
+qty = 4
+amount = price * qty
+why amount</pre>
+<p>می‌توانی نام‌ها، رقم‌ها و دستورها را فارسی بنویسی. ضرب را با <code>*</code> یا <code>×</code> و تقسیم را با <code>/</code> یا <code>÷</code> بنویس.</p>
+<pre style="direction:rtl;text-align:right">قیمت = ۸۰
+تعداد = ۴
+فروش = قیمت × تعداد
+چرا فروش</pre>
+<p>زیر جوابِ <code>why</code> گزینهٔ «مراحل محاسبه» را باز کن. روی هر مرحله بزن تا به خط مربوط برگردی. فقط مقدارهایی ثبت می‌شوند که موقع حساب کردن استفاده شده‌اند. تاریخچه حداکثر ۴۸ مرحلهٔ آخر را نگه می‌دارد.</p>
+<h3>تصمیم و تکرار</h3>
+<p><code>if</code> یعنی «اگر»، <code>else</code> یعنی «وگرنه» و <code>end</code> یعنی «پایان». برای مقایسهٔ برابری از <code>==</code> استفاده کن. فاصلهٔ ابتدای خط فقط به خوانایی کمک می‌کند.</p>
+<pre>if qty &gt; 3
+    show "عمده"
+else
+    show "تکی"
+end</pre>
+<p>حلقهٔ <code>for</code> برای هر عضو فهرست یک‌بار اجرا می‌شود. <code>range(1, 3)</code> از ۱ تا ۳، شامل خود ۳ است.</p>
+<pre>for n in range(1, 3)
+    show n * n
+end</pre>
+<h3>فهرست و نمودار</h3>
+<p>شمارهٔ اعضا از ۱ شروع می‌شود. می‌توانی یک شرط را بین کروشه‌ها بنویسی تا فقط مقدارهای دلخواه بمانند. عملگرها روی تک‌تک اعضا اعمال می‌شوند.</p>
+<pre>sales = [80, 120, 150]
+show sales[1]
+show sales[sales &gt;= 100]
+why mean(sales)
+chart sales - 90</pre>
+<p>برای فهرست از <code>sum</code>، <code>mean</code>، <code>min</code>، <code>max</code> و <code>count</code> استفاده کن. <code>round(x, 2)</code> تا دو رقم اعشار گرد می‌کند. <code>abs</code> قدرمطلق را می‌دهد.</p>
+<h3>تحلیل یک جدول</h3>
+<p>از «داده‌ها» جدول نمونه را تغییر بده، فایل CSV انتخاب کن یا سلول‌ها را کپی کن. سطر اول اسم ستون‌هاست. فایل روی دستگاهت می‌ماند. برای نام ستون با فاصله از <code>t["net sales"]</code> استفاده کن.</p>
+<pre>t = csv()
+profit = (t.price - t.cost) * t.qty
+show group(t.city, profit)
+why sum(profit)</pre>
+<p>در گزارش هر گروه، <code>key</code> نام گروه، <code>count</code> تعداد ردیف‌ها، <code>sum</code> جمع و <code>mean</code> میانگین است. با <code>median</code> میانه، با <code>unique</code> مقدارهای غیرتکراری و با <code>sort</code> فهرست عددی مرتب‌شده را می‌بینی.</p>
+<h3>فرمول و آزمون</h3>
+<p>با <code>fn</code> یک تابع تک‌عبارتی تعریف کن. با <code>check</code> بررسی کن که برنامه همان جوابی را می‌دهد که انتظار داری.</p>
+<pre>fn net(p, c) = p - c
+check net(80, 50) == 30
+why net(90, 40)</pre>
+<h3>کد خودت</h3>
+<p>از «مثال‌ها» گزینهٔ «برنامهٔ من» را باز کن. «ذخیره» کد فعلی را با پسوند <bdi dir="ltr">.rava</bdi> دانلود می‌کند. از همان فهرست می‌توانی فایل را دوباره باز کنی. ویرایش‌ها فقط تا وقتی این صفحه باز است در حافظه می‌مانند.</p>
+<p>نسخهٔ <bdi dir="ltr">0.3.0</bdi> برای تمرین‌های کوتاه است. هر فهرست حداکثر ۲۰۰۰ عضو و هر نمودار حداکثر ۴۰ عدد دارد. علامت ≈ یعنی جواب برای نمایش گرد شده. کد داخل مرورگر اجرا می‌شود و به اینترنت نیاز ندارد.</p>
+</div></dialog>
+<dialog id="dataDialog" aria-labelledby="dataTitle">
+<div class="diahead"><h2 id="dataTitle">داده‌های برنامه</h2><button class="close" aria-label="بستن"><svg><use href="#close"/></svg></button></div>
+<div class="dialogbody">
+<div class="data-actions"><button id="importCSV" class="outlined">انتخاب فایل CSV</button><button id="sampleCSV">سفارش‌های نمونه</button></div>
+<input type="file" id="csvFile" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" hidden>
+<label for="dataSource">سطر اول نام ستون‌هاست. داده‌ها را اینجا بچسبان یا ویرایش کن.</label>
+<textarea dir="ltr" id="dataSource" spellcheck="false" wrap="off" placeholder="city,qty"></textarea>
+<div id="dataInfo" role="status"></div>
+<p class="private">داده‌ها فقط در همین صفحه می‌مانند. «ذخیره» فقط کد را ذخیره می‌کند. برای دیدن جدول بنویس <code>show csv()</code></p>
+<div class="data-actions"><button id="applyCSV" class="run">اعمال داده‌ها</button><button id="viewCSV">نمایش جدول در برنامهٔ جدید</button></div>
+</div></dialog>
+<div id="status" role="status" hidden></div>
+<script>
+@@CORE@@
+</script>
+<script>
+'use strict';
+const examples=@@EXAMPLES@@;
+const sampleCSV=@@SAMPLE@@;
+let csvInput=sampleCSV;
+const $=id=>document.getElementById(id);
+const editor=$('editor'),ink=$('ink'),lines=$('lines'),result=$('result'),picker=$('picker'),guide=$('guide');
+function el(tag,cls='',str=''){
+  const obj=document.createElement(tag);obj.className=cls;obj.textContent=str;return obj;
+}
+let current=0,timer,statusTimer,automatic=true,ready=true,uploaded=0;
+let compiled, previousSource;
+const rtl=/[\u0600-\u06ff]/u;
+function notice(message){
+  clearTimeout(statusTimer);$('status').textContent=message;$('status').hidden=false;
+  statusTimer=setTimeout(()=>$('status').hidden=true,2400);
+}
+function colorize(target,text,line=1){
+  let tokens;
+  try{tokens=Rava.scan(text,line);}catch{target.append(text);return;}
+  let pos=0;
+  for(const t of tokens){
+    const from=t.col-1;
+    target.append(text.slice(pos,from),el('span',t.kind,text.slice(from,t.end)));pos=t.end;
+  }
+  target.append(text.slice(pos));
+}
+function syncScroll(){
+  ink.scrollTop=editor.scrollTop;ink.scrollLeft=editor.scrollLeft;lines.scrollTop=editor.scrollTop;
+}
+function paint(){
+  const raw=editor.value;
+  const dir=rtl.test(raw.trimStart().charAt(0))?'rtl':'ltr';
+  if(editor.dir!==dir){editor.dir=ink.dir=dir;}
+  const fs=document.createDocumentFragment(),nums=document.createDocumentFragment();
+  raw.split('\n').forEach((line,i)=>{
+    colorize(fs,line,i+1);fs.append('\n');nums.append(el('div','',String(i+1)));
+  });
+  ink.replaceChildren(fs);lines.replaceChildren(nums);editor.removeAttribute('aria-invalid');syncScroll();
+}
+function renderChart(node,data){
+  const max=Math.max(0,...data.map(a=>a.n)),min=Math.min(0,...data.map(a=>a.n)),width=max-min||1;
+  const zero=(-min/width)*100;
+  const list=el('ol','barlist');
+  list.style.setProperty('--zero',zero+'%');
+  data.forEach((v,i)=>{
+    const row=el('li'),track=el('div','track'),bar=el('i',v.n<0?'neg':'');
+    bar.style.width=Math.abs(v.n)/width*100+'%';bar.style.left=(Math.min(0,v.n)-min)/width*100+'%';
+    track.append(bar);track.setAttribute('aria-hidden','true');
+    const label=el('span','',v.text);label.style.overflowWrap='anywhere';
+    row.append(el('span','',String(i+1)),track,label);list.append(row);
+  });
+  node.append(list);
+}
+function jumpTo(row,column=1,whole=false){
+  const source=editor.value.split('\n');
+  const start=source.slice(0,row-1).reduce((a,s)=>a+s.length+1,0)+column-1;
+  editor.focus();editor.setSelectionRange(start,Math.min(editor.value.length,start+(whole?source[row-1].length:1)));
+  editor.scrollTop=Math.max(0,(row-2)*parseFloat(getComputedStyle(editor).lineHeight));syncScroll();
+}
+function renderHistory(rec,o){
+  const box=el('details','history');
+  box.append(el('summary','','مراحل محاسبه'));
+  if(o.truncated)box.append(el('p','','بخشی از مراحل قدیمی حذف شده است.'));
+  for(const row of o.history){
+    const button=el('button');
+    const parts=row.expression?[row.name,row.expression,row.text]:[row.name,row.text];
+    const code=el('code','',parts.join(' = '));
+    code.dir=rtl.test(row.name[0])?'rtl':'ltr';
+    button.title='رفتن به خط '+row.line;
+    button.append(el('small','','L'+row.line),code);
+    button.onclick=()=>jumpTo(row.line,1,true);
+    box.append(button);
+  }
+  rec.append(box);
+}
+function renderTable(rec,view){
+  const outer=el('div','gridview'),table=el('table'),head=table.createTHead().insertRow();
+  outer.tabIndex=0;
+  outer.setAttribute('role','region');outer.setAttribute('aria-label','جدول نتایج');
+  const numeric=view.columns.map((_,j)=>view.rows.length>0&&view.rows.every(row=>/^(≈ )?-?[0-9]+([.][0-9]+)?$/.test(row[j])));
+  view.columns.forEach((key,i)=>{
+    const th=el('th',numeric[i]?'numeric':'',key);th.scope='col';th.dir='auto';head.append(th);
+  });
+  const body=table.createTBody();
+  for(const record of view.rows){
+    const row=body.insertRow();
+    record.forEach((v,i)=>{
+      const cell=row.insertCell();
+      cell.dir='auto';cell.textContent=v;
+      if(numeric[i])cell.className='numeric';
+    });
+  }
+  outer.append(table);rec.append(outer);
+  const title=view.total>view.rows.length?view.rows.length+' ردیف اول از '+view.total:view.total+' ردیف';
+  rec.append(el('div','rowsinfo',title+' · '+view.columns.length+' ستون'));
+}
+function display(o){
+  const rec=el('div','record');
+  if(o.label){const lab=el('div','tag',o.label);lab.dir='auto';rec.append(lab);}
+  if(o.table)renderTable(rec,o.table);
+  else if(o.kind==='chart')renderChart(rec,o.values);
+  else if(o.kind==='check')rec.append(el('div','pass','آزمون خط '+o.line+' موفق بود.'));
+  else{
+    const num=/^(≈ )?-?[0-9]+([.][0-9]+)?$/.test(o.text)&&o.text.length<=7;
+    const value=el('div',num?'value number':'value',o.text||'""');value.dir='auto';
+    if(num&&o.text.length>3)value.style.fontSize='clamp(28px, '+(34/o.text.length)+'vw, '+(33/o.text.length)+'rem)';
+    if(!num&&o.text.length>22)value.style.fontSize='1em';
+    rec.append(value);
+  }
+  if(o.steps.length){
+    const box=el('div',o.steps.some(s=>s.length>17)?'proof long':'proof'),trace=el('div','footprint');
+    o.steps.forEach((s,i)=>{
+      const step=el('div');if(i)step.append('= ');colorize(step,s);trace.append(step);
+    });
+    box.append(trace);rec.append(box);
+  }
+  if(o.history&&(o.history.length||o.truncated))renderHistory(rec,o);
+  return rec;
+}
+function showError(e){
+  const msg=el('div','message');
+  if(!(e instanceof Rava.RavaError)){
+    msg.textContent='اجرا کامل نشد. یک عبارت کوتاه‌تر را امتحان کن.';
+    result.append(msg);return;
+  }
+  const line=e.line;
+  editor.setAttribute('aria-invalid','true');
+  if(lines.children[line-1])lines.children[line-1].className='wrong';
+  msg.append(el('strong','','خط '+line+'، ستون '+e.column),el('div','',e.message));
+  if(e.hint)msg.append(el('small','',e.hint));
+  const jump=el('button','','رفتن به خط '+line);
+  jump.onclick=()=>jumpTo(line,e.column);
+  msg.append(jump);result.append(msg);
+}
+function run(manual=false){
+  clearTimeout(timer);
+  result.className='';result.replaceChildren();
+  editor.removeAttribute('aria-invalid');lines.querySelector('.wrong')?.classList.remove('wrong');
+  try{
+    if(previousSource!==editor.value){
+      compiled=Rava.compile(editor.value);
+      previousSource=editor.value;
+    }
+    const out=compiled.run({csv:csvInput});
+    result.classList.toggle('multi',out.length>1);
+    if(!out.length)result.append(el('div','message',editor.value.trim()?'برای دیدن نتیجه، یک مقدار را با show نمایش بده.':'مثلاً بنویس  show 2 + 3'));
+    for(const o of out)result.append(display(o));
+  }catch(e){showError(e);}
+  result.scrollTop=0;ready=true;
+  if(manual){
+    void result.offsetWidth;result.classList.add('pulse');
+    if(matchMedia('(max-width:860px)').matches&&result.getBoundingClientRect().bottom>innerHeight){
+      editor.blur();result.scrollIntoView({block:'nearest'});
+    }
+  }
+}
+function changed(){
+  examples[current].draft=editor.value;paint();clearTimeout(timer);
+  if(automatic)timer=setTimeout(()=>run(),200);
+  else if(ready){result.replaceChildren(el('div','message','کد تغییر کرد. «اجرا» را بزن.'));ready=false;}
+}
+function selectExample(idx){
+  current=idx;
+  const ex=examples[idx];editor.value=ex.draft??ex.src;editor.scrollTop=editor.scrollLeft=0;
+  $('subject').textContent=ex.title;
+  $('hintText').replaceChildren();
+  ex.tip.split('`').forEach((w,i)=>{if(i%2)$('hintText').append(el('code','',w));else $('hintText').append(w);});
+  $('reset').title='بازگردانی کد اولیه';$('reset').setAttribute('aria-label',$('reset').title);
+  if(picker.open)picker.close();
+  paint();run();
+}
+function listExamples(){
+  const choices=$('choices');choices.replaceChildren();
+  examples.forEach((ex,i)=>{
+    const b=el('button',i===current?'selected':'');b.append(el('span','',String(i+1).padStart(2,'0')),document.createTextNode(ex.title));
+    b.onclick=()=>selectExample(i);choices.append(b);
+  });
+  picker.showModal();
+}
+$('run').onclick=()=>run(true);
+$('live').onclick=()=>{
+  automatic=!automatic;$('live').setAttribute('aria-pressed',String(automatic));$('live').textContent=automatic?'زنده':'دستی';
+  clearTimeout(timer);run();
+};
+editor.addEventListener('input',changed);
+editor.addEventListener('scroll',syncScroll,{passive:true});
+editor.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run(true);}
+});
+$('reset').onclick=()=>{
+  const ex=examples[current];
+  if(editor.value===ex.src&&ex.previous==null){notice('کد همان نسخهٔ اولیه است.');return;}
+  if(editor.value===ex.src){editor.value=ex.previous;delete ex.previous;}
+  else{ex.previous=editor.value;editor.value=ex.src;}
+  ex.draft=editor.value;
+  $('reset').title=ex.previous!=null?'برگشت به ویرایش من':'بازگردانی کد اولیه';
+  $('reset').setAttribute('aria-label',$('reset').title);paint();run();
+};
+$('examples').onclick=listExamples;
+$('next').onclick=()=>selectExample((current+1)%examples.length);
+$('help').onclick=()=>guide.showModal();
+document.querySelectorAll('dialog').forEach(d=>{
+  d.querySelector('.close').onclick=()=>d.close();
+  d.addEventListener('click',e=>{if(e.target===d&&!(e.clientX>d.getBoundingClientRect().left&&e.clientX<d.getBoundingClientRect().right&&e.clientY>d.getBoundingClientRect().top&&e.clientY<d.getBoundingClientRect().bottom))d.close();});
+});
+$('save').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([editor.value+'\n'],{type:'text/plain;charset=utf-8'}));
+  const link=el('a');link.href=url;link.download=examples[current].file;document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+};
+$('openFile').onclick=()=>$('load').click();
+$('load').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;e.target.value='';
+  try{
+    if(file.size>100000)throw Error();
+    const src=(await file.text()).replace(/\r\n?/g,'\n').replace(/\n$/,'');
+    if(src.length>Rava.limits.chars)throw Error();
+    examples.push({src,title:'فایل من '+(++uploaded),tip:'برای اجرا دکمهٔ «اجرا» را بزن.',file:file.name.replace(/\.(txt|rava)$/i,'')+'.rava'});
+    selectExample(examples.length-1);
+  }catch{picker.close();notice('یک فایل متنی با حداکثر ۲۴۰۰۰ نویسه انتخاب کن.');}
+};
+const dataDialog=$('dataDialog'),dataSource=$('dataSource'),info=$('dataInfo');
+function dataMessage(text,bad=false){
+  info.textContent=text;info.classList.toggle('bad',bad);
+}
+function inspectCSV(){
+  try{
+    const rows=Rava.run('show count(csv())',{csv:dataSource.value})[0].text;
+    dataMessage(rows+' ردیف داده'+(dataSource.value===sampleCSV?' · نمونهٔ سفارش‌ها':''));
+    return true;
+  }catch(e){dataMessage(e.message,true);return false;}
+}
+$('dataButton').onclick=()=>{
+  dataSource.value=csvInput;inspectCSV();dataDialog.showModal();
+};
+$('sampleCSV').onclick=()=>{dataSource.value=sampleCSV;inspectCSV();};
+dataSource.oninput=inspectCSV;
+$('importCSV').onclick=()=>$('csvFile').click();
+$('csvFile').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;e.target.value='';
+  try{
+    if(file.size>Rava.limits.csv*4)throw Error();
+    const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+    if(text.length>Rava.limits.csv)throw Error();
+    dataSource.value=text;inspectCSV();
+  }catch{dataMessage('فایل UTF-8 با حداکثر ۲۵۶۰۰۰ نویسه انتخاب کن.',true);}
+};
+function applyCSV(openNew){
+  if(!inspectCSV())return;
+  csvInput=dataSource.value;
+  $('dataButton').classList.toggle('loaded',csvInput!==sampleCSV);
+  dataDialog.close();
+  if(openNew){
+    examples.push({title:'جدول من '+(++uploaded),src:'t = csv()\nshow t',file:'table-'+uploaded+'.rava',tip:'برای نمایش یکی از ستون‌ها، نامش را بعد از نقطه بنویس.'});
+    selectExample(examples.length-1);
+  }else run(true);
+}
+$('applyCSV').onclick=()=>applyCSV(false);
+$('viewCSV').onclick=()=>applyCSV(true);
+selectExample(0);
+</script>
+</body></html>

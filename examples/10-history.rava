@@ -1,0 +1,7 @@
+price = 80
+cost = 50
+margin = price - cost
+qty = 4
+profit = margin * qty
+price = 100
+why profit

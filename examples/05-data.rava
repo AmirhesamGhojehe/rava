@@ -1,0 +1,5 @@
+sales = [80, 120, 90, 150]
+large = sales[sales >= 100]
+
+show large
+why mean(large)

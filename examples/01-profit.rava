@@ -1,0 +1,6 @@
+price = 80
+cost = 50
+qty = 4
+
+profit = (price - cost) * qty
+why profit

@@ -1,0 +1,8 @@
+sales = 160
+cost = 130
+
+if sales > cost
+    show "سود"
+else
+    show "بدون سود"
+end
