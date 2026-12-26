@@ -1,6 +1,6 @@
 # RAVA engineering roadmap
 
-**Phase 00 is the only authorized phase.** Its title and scope come from the founder's December 2026 instructions. The original headings for 01–22 could not be recovered. The sequence and exit tests below are proposals for review. Each later phase needs an explicit founder decision on scope and acceptance criteria before implementation. No dates, backend, toolchain or release commitments follow from this list.
+**Phase 00 is complete and merged. The founder approved Phase 01 scope and acceptance criteria on 2026-12-24. Only Phase 01.1 (Reference Interpreter Audit) is authorized for execution at this milestone.** The original headings for 01–22 could not be recovered. Phases 02–22 remain proposals. Phase 01.2 and any new language semantics require separate founder authorization after review. No dates, backend, toolchain or release commitments follow from this list.
 
 The [product roadmap](ROADMAP.md) remains the guide to learner outcomes. It covers the 0.1 baseline, 0.2 assignment traces, 0.3 local CSV tables, proposed 0.4 bilingual editing and diagnostics, and compatibility toward 1.0. Engineering phases and product versions have separate numbering. See [language notes](LANGUAGE.md), the [0.3 checkpoint](NEXT.md) and [accepted decisions](DECISIONS.md).
 
@@ -9,12 +9,12 @@ The [product roadmap](ROADMAP.md) remains the guide to learner outcomes. It cove
 | Phase | Objective | Evidence required to close |
 | --- | --- | --- |
 | 00 | Project Foundation & AI Engineering Infrastructure | Match the archive digest and tree, verify the import on remote `main`, test both Node versions, review the ten pinned sources, publish the registry and governance changes on a separate branch, verify its SHA, record CI and submit a handoff for founder review. Open a PR where permitted. |
+| 01 | Language specification and invariants — scope and acceptance criteria approved; 01.1 audit submitted for independent review | Give every approved grammar, numeric, error and parity rule a runnable example or counterexample. Compare equivalent Persian and English results and locations. List undecided cases. The [reference audit](spec/REFERENCE-AUDIT.md) is evidence toward this gate; the entire phase is not yet complete. |
 
-## Proposed phases 01–07 · Define and evaluate
+## Proposed phases 02–07 · Define and evaluate
 
 | Phase | Objective | Proposed exit test |
 | --- | --- | --- |
-| 01 | Language specification and invariants | Give every approved grammar, numeric, error and parity rule a runnable example or counterexample. Compare equivalent Persian and English results and locations. List undecided cases. |
 | 02 | Reference interpreter correctness | Run regression, seeded property and differential suites with limits exercised at and beyond each boundary. Explain or resolve every discrepancy. |
 | 03 | Lexer, parser and diagnostics | Check Unicode normalization, spans, malformed syntax and recovery against paired bilingual fixtures with stable locations. Connect this work to the 0.4 product goal. |
 | 04 | Semantic analysis and type rules | Record a founder decision after comparing candidate rules on the same corpus. Check all affected programs and document compatibility changes. |

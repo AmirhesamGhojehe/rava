@@ -1,27 +1,26 @@
 # RAVA project status
 
-**2026-12-23 · Phase 00 · Project Foundation & AI Engineering Infrastructure**
+**2026-12-26 · Phase 01.1 · Reference Interpreter Audit (review requested)**
 
-The verified 0.3.0 source snapshot is on [main](https://github.com/AmirhesamGhojehe/rava/tree/main). [PR #1](https://github.com/AmirhesamGhojehe/rava/pull/1) contains the foundation changes for founder review. The founder reported an independent ChatGPT review and requested one final regression-test improvement before merging. No release has been made. The [older checkpoint](NEXT.md) describes the state before import. Use this file and the [handoff](HANDOFF.md) for current delivery status.
+Phase 00 is complete. [PR #1](https://github.com/AmirhesamGhojehe/rava/pull/1) merged into main at [2a6d5427](https://github.com/AmirhesamGhojehe/rava/commit/2a6d5427d64b0cd785eff1eae9a2b27bf87a9bc7), preserving the full history. The [final main CI](https://github.com/AmirhesamGhojehe/rava/actions/runs/51218603077) passed on both Node 22 and 24. [The Phase 00 handoff at merge](https://github.com/AmirhesamGhojehe/rava/blob/2a6d5427d64b0cd785eff1eae9a2b27bf87a9bc7/docs/HANDOFF.md) retains the import and verification evidence.
 
-## Evidence
+The founder approved Phase 01 scope and acceptance criteria and authorized only its 01.1 audit on 2026-12-24. See [decision 005](DECISIONS.md#005--phase-01-scope-and-011-audit-authorization) and [engineering roadmap](MASTER_ROADMAP.md). No new semantics have been approved. The [reference audit](spec/REFERENCE-AUDIT.md) covers tokenizer/parser, exact arithmetic, bilingual aliases, evaluator, variables/functions/lists, data operations, diagnostics, resource limits and optimization. It includes a rule/source/test matrix, eight named findings (A1–A8), open decisions and executable observations.
+
+## Verification evidence
 
 | Check | Result |
 | --- | --- |
-| Baseline | [c2be9714](https://github.com/AmirhesamGhojehe/rava/commit/c2be9714ab9990b99febc01f7f49866601872de9), all 57 paths and file modes verified from a fresh clone |
-| Linux x64, Node 22.24.0 and 24.24.0 | Final follow-up: 106 primary tests and 68 Node tests passed per runtime (174 total, including 25 new verifier cases). Zero failures or skips. All 15 CLI examples matched on both during the import. |
-| Documentation | 12 executable programs. 39 local links checked by `npm test` on the import, 69 on the original foundation tree and 70 after the follow-up. |
-| Offline editor | Byte-identical rebuild. Chromium 158 passed English, Persian, trace, CSV and error checks at desktop and mobile widths. |
-| GitHub Actions | [Baseline](https://github.com/AmirhesamGhojehe/rava/actions/runs/51214573390), [first PR run](https://github.com/AmirhesamGhojehe/rava/actions/runs/51215131432) and [original handoff run](https://github.com/AmirhesamGhojehe/rava/actions/runs/51215496056) passed on Node 22 and 24. Use [PR checks](https://github.com/AmirhesamGhojehe/rava/pull/1/checks) for the latest head. |
-| Verifier regression suite | [25 permanent tests](../tests/verify-skills.test.js) run through the existing `npm test` glob with isolated synthetic Git repositories, a copied CLI and lock, and disposable installed files. Git transports are disabled. The verifier and production lock are unchanged. |
-| Shared references | [Registry](ai/SKILLS.md) covers 10 upstream skills and 92 checked files. Two local installations were verified. No upstream skill code is tracked. |
+| Repository | Owner/authenticated login AmirhesamGhojehe, main matched the founder's exact base; clean checkout before branching |
+| Branch | docs/phase-01-language-spec, based on the verified main, documentation-only |
+| Local full suite | Node 22.24.0 and 24.24.0, Linux x64; 106 primary + 68 Node tests = 174 per runtime, zero failures or skips |
+| Audit observations | 85 assertion groups reproduced on both Node versions, separate from npm test; eight findings and rule-level coverage gaps |
+| Example and build checks | All 15 CLI examples, profit 120, trace and CSV results, stdin 210; reproducible offline HTML and 12 executable documentation programs with 62 local links checked |
+| Browser | Chromium 158, 1440 × 900 and 390 × 844; English/Persian programs, trace, CSV and invalid program passed offline |
+| Skill registry | 10 locked skill scopes and 92 source files verified from local Git objects; two installed copies still match |
+| CI | Existing Node 22/24 workflow unchanged. Review the Phase 01 branch PR checks for the exact submitted head. |
 
-## Boundaries and risks
+## Boundaries and next decision
 
-- The founder retains final authority under [governance](../GOVERNANCE.md). At inspection, GitHub reported `main` as unprotected. The proposed CODEOWNERS entry routes review once present on the base branch. Branch rules and approval requirements remain a separate decision.
-- The [CI workflow](../.github/workflows/test.yml) runs the existing Node suite and profit example on Ubuntu. The new verifier tests need local Git and symlink support. They require no downloads or installed skills. The browser, secret scan and checks of actual upstream registry objects were run separately. Cross-platform verification is still open.
-- No change to interpreter behavior, diagnostics, architecture, product milestones, dependencies or licensing is included. The [product roadmap](ROADMAP.md) remains in effect. The [engineering roadmap](MASTER_ROADMAP.md) labels all later phases as proposals. There is no cross-language speed result.
+The original 0.3.0 source, tests, examples, grammar, dependencies, licenses, workflow and product documentation remain unchanged. Actual behavior is recorded for discussion; it is not normative specification. Main has no new changes from this audit until a founder-approved merge. No release or tag is authorized. Cross-platform verification outside Linux was not performed. The nested audit's executable block must be run separately because the current docs-test runner does not recurse. No code coverage percentage, exhaustive proof, performance claim or security guarantee is asserted.
 
-## Next decision
-
-Hesam should review the final regression-test addition and confirm the latest CI on [the Phase 00 diff](https://github.com/AmirhesamGhojehe/rava/pull/1/files) and decide whether to accept it. Keep Phase 01 on hold until a separate instruction.
+Review the [audit findings and decision list](spec/REFERENCE-AUDIT.md#4-findings-and-decisions-requiring-review) independently with ChatGPT. Resolve or defer those questions with the founder before authorizing 01.2. Phase 01 remains open.
