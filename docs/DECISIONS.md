@@ -19,3 +19,10 @@ Record an accepted change with its context, example, alternatives, reason, compa
 **Accepted by Amirhesam Ghojehe for Phase 00, 2026-12-23.** The founder selected [AmirhesamGhojehe/rava](https://github.com/AmirhesamGhojehe/rava) as the authoritative public repository. Import the verified 0.3.0 snapshot at the root of an empty `main`. Keep the foundation work on `chore/phase-00-foundation` so reviewers can compare the original files with the setup changes. Combining them would obscure the recovered baseline.
 
 The founder retains review, merge and release authority under [governance](../GOVERNANCE.md). The initial source import changes no language behavior or licensing and authorizes no release. The later engineering phases remain proposals.
+
+
+## 005 · Phase 01 scope and 01.1 audit authorization
+
+**Accepted by Amirhesam Ghojehe on 2026-12-24.** The founder approved the Phase 01 scope and acceptance criteria in the engineering roadmap, and requested execution of Phase 01.1 only against the verified main commit 2a6d5427d64b0cd785eff1eae9a2b27bf87a9bc7. The [reference audit](spec/REFERENCE-AUDIT.md) maps current documented intent to source and tests, reproduces observations and identifies discrepancies, undecided behavior and missing coverage.
+
+This authorization changes the project work scope only. It accepts no new grammar, numeric, Unicode, diagnostic, API or other language semantics, no architecture choice and no dependency. Keep the 0.3.0 behavior intact. All proposed decisions in the audit remain open. Submit the documentation-only branch for independent ChatGPT and founder review; no merge, release or Phase 01.2 implementation is authorized.
